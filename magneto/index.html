@@ -144,11 +144,14 @@ label.field{display:flex;flex-direction:column;gap:4px;font-size:.84rem;color:va
 .box.exemple{border-left-color:var(--ink-3)} .box.exemple>.kb::before{content:"◇"}
 .box.hors{border-left-style:dashed} .box.hors>.kb::before{content:"※"}
 .eq{margin:14px 0;padding:8px 0;overflow-x:auto;text-align:center}
-.eq.boxed{border:1px solid var(--accent);border-radius:var(--r-s);padding:10px 14px;display:table;margin:14px auto;min-width:220px}
+.eq.boxed{border:1px solid var(--accent);border-radius:var(--r-s);padding:10px 14px;display:block;width:fit-content;max-width:100%;box-sizing:border-box;margin:14px auto;min-width:min(220px,100%)}
 
 /* repliables (démonstrations, indices, corrections) */
 details.fold{border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface);margin:12px 0}
 details.fold>summary{cursor:pointer;list-style:none;padding:11px 14px;display:flex;gap:10px;align-items:baseline;font-weight:600}
+details.fold>summary>*{min-width:0}
+details.fold>summary>.sum-t{flex:1}
+@media (max-width:520px){details.demo>summary{flex-wrap:wrap}details.demo>summary .tag{flex-basis:100%;margin-left:22px}}
 details.fold>summary::-webkit-details-marker{display:none}
 details.fold>summary::before{content:"+";font-family:var(--font-m);color:var(--ink-3);transition:transform .15s;display:inline-block;width:12px}
 details.fold[open]>summary::before{transform:rotate(45deg)}
@@ -166,7 +169,7 @@ details.corr>summary{color:var(--good)}
 .toc a:hover{color:var(--ink);text-decoration:none}
 .toc a.cur{color:var(--ink);border-left-color:var(--accent)}
 .toc .toc-h{font-family:var(--font-m);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:12px 0 6px}
-@media (max-width:860px){.layout-c{grid-template-columns:1fr}.toc{position:static;max-height:none;border-bottom:1px solid var(--line);padding-bottom:10px}}
+@media (max-width:860px){.layout-c{grid-template-columns:minmax(0,1fr)}.toc{position:static;max-height:none;border-bottom:1px solid var(--line);padding-bottom:10px}}
 .prose{max-width:760px}
 .prose h2{padding-top:10px;border-top:1px solid var(--line)}
 .prose h2 .n,.prose h3 .n{font-family:var(--font-m);font-size:.75rem;color:var(--accent);margin-right:8px;vertical-align:middle}
@@ -195,9 +198,10 @@ figure.fig figcaption{font-size:.82rem;color:var(--ink-3);margin-top:6px}
 .filters .grp>span{font-family:var(--font-m);font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);margin-right:4px}
 .filters button.chip{cursor:pointer}
 .ex-list{display:grid;gap:10px}
-a.ex-item{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:12px 16px;color:var(--ink)}
+a.ex-item{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:12px 16px;color:var(--ink)}
 a.ex-item:hover{border-color:var(--ink);text-decoration:none}
-.ex-item .qnum{color:var(--accent);font-size:.72rem}
+.ex-item .qnum{color:var(--accent);font-size:.72rem;white-space:nowrap}
+@media (max-width:520px){a.ex-item{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 12px}.ex-item .qnum{grid-column:1/-1}}
 .ex-item h4{margin:0;font-family:var(--font-b);font-weight:600;font-size:.98rem}
 .ex-item p{margin:2px 0 0;color:var(--ink-3);font-size:.85rem}
 .st{width:10px;height:10px;border-radius:50%;border:1px solid var(--line-2);display:inline-block}
@@ -248,6 +252,7 @@ table{border-collapse:collapse;width:100%}
 .empty{border:1px dashed var(--line-2);border-radius:var(--r-m);padding:26px;text-align:center;color:var(--ink-3)}
 mjx-container{max-width:100%}
 mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+mjx-container.mj-wide{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}
 .m-wait{color:var(--ink-3)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 
@@ -348,7 +353,7 @@ function eqb(tex) { return '<div class="eq boxed">\\[' + tex + '\\]</div>'; }
 function eq(tex) { return '<div class="eq">\\[' + tex + '\\]</div>'; }
 /** Démonstration repliée, marquée non prioritaire. */
 function demo(title, html, id) {
-  return '<details class="fold demo"' + (id ? ' id="demo-' + id + '"' : '') + '><summary>Démonstration : ' + title +
+  return '<details class="fold demo"' + (id ? ' id="demo-' + id + '"' : '') + '><summary><span class="sum-t">Démonstration : ' + title + '</span>' +
     '<span class="tag">non prioritaire</span></summary><div class="in">' + html + '</div></details>';
 }
 /** Renvoi vers un exercice : ref = 'td3' | 'b12'. */
@@ -1546,7 +1551,7 @@ const BANQUE_1 = [
     id: 'b17', theme: 'lorentz', type: 'ds', diff: 3, title: 'Cadre qui tombe dans une zone de champ',
     enonce: L`<p>Le cadre du TD3 (côté \(a = 4\ \mathrm{cm}\), \(R = 0{,}1\ \Omega\), masse \(m = 10\ \mathrm g\)) tombe verticalement, son plan vertical, et entre dans une zone horizontale de champ \(B = 1\ \mathrm T\) perpendiculaire au cadre.</p><ol><li>Équation du mouvement pendant l'entrée.</li><li>Vitesse limite.</li><li>À quelle condition est-elle atteinte ?</li></ol>`,
     hints: [L`Pendant l'entrée : \(m\dot v = mg - \dfrac{B^2a^2}{R}v\).`],
-    steps: [L`Pendant l'entrée, le côté inférieur coupe les lignes de champ : \(|e| = Bav\), \(|i| = Bav/R\), force de Laplace verticale vers le haut (Lenz) \(B^2a^2v/R\).`, L`\(v_{lim} = \dfrac{mgR}{B^2a^2} = \dfrac{0{,}01\times9{,}81\times0{,}1}{0{,}0016}\approx6{,}13\ \mathrm{m\cdot s^{-1}}\).`, L`La constante de temps \(\tau = \dfrac{mR}{B^2a^2}\approx0{,}63\ \mathrm s\) est longue devant la durée d'entrée (\(a/v\approx7\ \mathrm{ms}\)) : la vitesse limite <b>n'est pas atteinte</b> ici ; le cadre est seulement un peu freiné. Il faudrait une entrée bien plus longue (cadre plus haut) ou un \(\tau\) plus court.`],
+    steps: [L`Pendant l'entrée, le côté inférieur coupe les lignes de champ : \(|e| = Bav\), \(|i| = Bav/R\), force de Laplace verticale vers le haut (Lenz) \(B^2a^2v/R\).`, L`\(v_{lim} = \dfrac{mgR}{B^2a^2} = \dfrac{0{,}01\times9{,}81\times0{,}1}{0{,}0016}\approx6{,}13\ \mathrm{m\cdot s^{-1}}\).`, L`La constante de temps \(\tau = \dfrac{mR}{B^2a^2}\approx0{,}63\ \mathrm s\) est longue devant la durée d'entrée (\(a/v\approx7\ \mathrm{ms}\) pour une vitesse d'entrée de quelques \(\mathrm{m\cdot s^{-1}}\), l'énoncé ne la donnant pas) : la vitesse limite <b>n'est pas atteinte</b> pendant l'entrée ; le cadre est seulement un peu freiné (ou accéléré moins vite que \(g\)). Il faudrait une entrée bien plus longue (cadre plus haut) ou un \(\tau\) plus court.`],
     retenir: L`Calculer \(v_{lim}\) ne suffit pas : il faut comparer \(\tau\) à la durée de la phase.`, an: [['v lim', 6.1313, 'm/s'], ['τ', 0.625, 's']]
   },
   {
@@ -1895,7 +1900,7 @@ const VF = [
   { id: 'v08', theme: 'neumann', s: L`On peut appliquer \(e = -\d\Phi/\d t\) à un barreau isolé.`, v: false, why: L`Il faut un contour fermé ; pour une portion, on intègre \(\Em\).` },
   { id: 'v09', theme: 'neumann', s: L`Un champ électrique induit peut exister là où \(\vB = \vec 0\).`, v: true, why: L`Autour d'un solénoïde : \(E = -\dfrac{R^2}{2\rho}\dfrac{\d B}{\d t}\) à l'extérieur.` },
   { id: 'v10', theme: 'fem', s: L`La charge induite dépend de la rapidité de la variation de flux.`, v: false, why: L`\(Q = -\Delta\Phi/R\).` },
-  { id: 'v11', theme: 'fem', s: L`Dans un circuit fermé de résistance \(R\) sans générateur, \(i = e/R\).`, v: true, why: L`Loi d'Ohm généralisée avec \(M = N\) (auto-induction négligée).` },
+  { id: 'v11', theme: 'fem', s: L`Dans un circuit fermé de résistance \(R\) sans générateur, \(i = e/R\).`, v: true, why: L`Loi d'Ohm généralisée \(V_M - V_N = Ri - e\) appliquée au circuit entier : on fait le tour complet, donc \(M = N\) et \(V_M - V_N = 0\) (auto-induction négligée).` },
   { id: 'v12', theme: 'auto', s: L`Le courant traversant une bobine peut varier brutalement.`, v: false, why: L`\(u = L\,\d i/\d t\) serait infinie : le courant est continu.` },
   { id: 'v13', theme: 'auto', s: L`L'inductance propre dépend de l'intensité du courant.`, v: false, why: L`Elle ne dépend que de la géométrie (sans matériau ferromagnétique).` },
   { id: 'v14', theme: 'auto', s: L`L'énergie magnétique d'une bobine est localisée là où règne le champ.`, v: true, why: L`Densité \(B^2/2\mo\).` },
@@ -2108,7 +2113,7 @@ const FICHE = L`
 
 <h3>Résultats types</h3>
 <div class="it">Rails : \(e = -Bav\), \(|i| = Bav/R\), \(F = B^2a^2v/R\) résistante ; \(P_L + ei = 0\). Barre lancée : \(\tau = mR/B^2a^2\). Moteur : \(v_{lim} = E/(Ba)\).</div>
-<div class="it">Cadre entrant dans une zone : \(|i| = Bav/R\) seulement pendant l'entrée et la sortie (signes opposés).</div>
+<div class="it">Cadre entrant dans une zone : \(|i| = Bav/R\) seulement pendant l'entrée et la sortie (signes opposés). Spire fermée en translation dans \(\vB\) uniforme : \(e = 0\) (côtés \(\pm BLv\) qui se compensent).</div>
 <div class="it">Disque, tige tournante : \(e = \omega Ba^2/2\). Spire autour d'un solénoïde : \(e = -\mo n\pi r^2\,\d i/\d t\) (section du <b>solénoïde</b>).</div>
 <div class="it">Alternateur : \(\Phi = NBS\cos\omega t\), \(e = NBS\omega\sin\omega t\) ; couple résistant \(\Gamma = i\,\d\Phi/\d\theta\) ; \(\langle P\rangle = -E_{max}^2/2R\).</div>
 
@@ -2242,9 +2247,37 @@ function typeset(el) {
   if (!el) return Promise.resolve();
   const w = /** @type {any} */ (window);
   if (!w.__mjReady) { mjQueue.push(el); return Promise.resolve(); }
-  mjChain = mjChain.then(() => w.MathJax.typesetPromise([el])).catch(err => console.warn('MathJax', err));
+  mjChain = mjChain.then(() => w.MathJax.typesetPromise([el])).then(() => fitMath(el)).catch(err => console.warn('MathJax', err));
   return mjChain;
 }
+/** Formules en ligne trop larges pour l'écran (mobile) : défilement horizontal sur la formule seule, pas sur la page. */
+function fitMath(root) {
+  frSpaces(root);
+  const els = /** @type {HTMLElement[]} */ ([...(root || document).querySelectorAll('mjx-container:not([display="true"])')]);
+  els.forEach(m => m.classList.remove('mj-wide'));
+  els.forEach(m => {
+    const box = m.parentElement && m.parentElement.closest('p,li,td,summary,div,section,span.it');
+    if (!box) return;
+    if (m.getBoundingClientRect().right > box.getBoundingClientRect().right + 1 || m.getBoundingClientRect().width > box.clientWidth) m.classList.add('mj-wide');
+  });
+}
+/** Typographie française : espace insécable avant « : ; ! ? » » (pas de signe seul en début de ligne). Appelée après MathJax. */
+function frSpaces(root) {
+  if (!root) return;
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const todo = [];
+  for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+    const p = n.parentElement;
+    if (!p || p.closest('mjx-container,script,style,textarea,input,code')) continue;
+    if (/ [:;!?»]|« /.test(n.nodeValue || '')) todo.push(n);
+  }
+  todo.forEach(n => { n.nodeValue = (n.nodeValue || '').replace(/ ([:;!?»])/g, ' $1').replace(/« /g, '« '); });
+}
+let fitTimer = 0;
+window.addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = window.setTimeout(() => fitMath(document.getElementById('app')), 200); });
+/* contenu replié (corrections, indices, démonstrations) : mesurer une fois visible */
+document.addEventListener('toggle', e => { const t = /** @type {HTMLElement} */ (e.target); if (t && t.open) fitMath(t); }, true);
+document.addEventListener('click', () => requestAnimationFrame(() => fitMath(document.getElementById('app'))));
 setTimeout(() => { if (!(/** @type {any} */ (window)).__mjReady) toast('Les formules ne se sont pas chargées : vérifie la connexion.'); }, 15000);
 
 /* ---------- interface commune ---------- */

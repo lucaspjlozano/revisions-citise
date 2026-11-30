@@ -3526,6 +3526,26 @@ async function downloadFichePdf() {
   } catch (e) { toast('Le téléchargement n’a pas pu se faire ici.'); }
 }
 
+/** Exporte la progression en JSON : via la capacité claude.ai `downloads` si elle existe, sinon par un lien direct. */
+async function exportProgress() {
+  const d = new Date(), p2 = (/** @type {number} */ n) => String(n).padStart(2, '0');
+  const name = 'magneto-progression-' + d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + '.json';
+  const text = JSON.stringify(Store.s, null, 1);
+  try {
+    const w = /** @type {any} */ (window);
+    const dl = w.claude && w.claude.use ? await w.claude.use('downloads') : null;
+    if (dl) { const r = await dl.save({ filename: name, data: text }); if (r && r.status === 'saved') toast('Progression exportée'); return; }
+  } catch (e) {
+    if (e && e.code === 'declined') return;
+    if (e && e.code === 'rate_limited') { toast('Trop de téléchargements d’un coup : réessaie dans un instant.'); return; }
+  }
+  try {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast('Progression exportée');
+  } catch (e) { toast('L’export n’a pas pu se faire ici.'); }
+}
+
 Views.videos = (app) => {
   app.innerHTML = pageHead('Extension prévue', 'Vidéos explicatives', 'Cette rubrique est prête à recevoir de courtes vidéos sur les notions difficiles. Elles ne sont pas encore tournées : chaque carte donne le script prévu et renvoie vers l’animation et la partie du cours qui couvrent déjà la notion.') +
     '<div class="grid g2">' + VIDEOS.map(v => '<div class="card"><span class="eyebrow">' + THEMES[v.theme] + ' · ' + (v.state === 'ok' && v.src ? 'disponible' : 'à venir') + '</span><h3>' + v.title + '</h3>' +
@@ -3546,7 +3566,7 @@ Views.suivi = (app) => {
   app.innerHTML = h;
   $('#ds-save').addEventListener('click', () => { s.dsDate = $('#ds-date').value || null; Store.save(); toast('Date enregistrée'); Router.render(); });
   if ($('#ds-clear')) $('#ds-clear').addEventListener('click', () => { s.dsDate = null; Store.save(); Router.render(); });
-  $('#exp').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(s, null, 1)], { type: 'application/json' })); a.download = 'magneto-progression.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); });
+  $('#exp').addEventListener('click', exportProgress);
   $('#imp').addEventListener('change', e => { const f = /** @type {HTMLInputElement} */ (e.target).files[0]; if (!f) return; f.text().then(t => { try { const o = JSON.parse(t); if (o.v !== 1) throw new Error('format'); Store.s = Object.assign(blankState(), o); Store.save(); toast('Progression importée'); Router.render(); } catch (err) { toast('Fichier non reconnu'); } }); });
   $('#reset').addEventListener('click', () => { if (confirm('Effacer toute la progression enregistrée dans ce navigateur ? Cette action est définitive.')) { Store.reset(); toast('Progression effacée'); Router.render(); } });
 };

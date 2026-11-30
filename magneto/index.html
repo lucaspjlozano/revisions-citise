@@ -198,7 +198,7 @@ figure.fig figcaption{font-size:.82rem;color:var(--ink-3);margin-top:6px}
 .filters .grp>span{font-family:var(--font-m);font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);margin-right:4px}
 .filters button.chip{cursor:pointer}
 .ex-list{display:grid;gap:10px}
-a.ex-item{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:12px 16px;color:var(--ink)}
+a.ex-item{display:grid;grid-template-columns:116px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:12px 16px;color:var(--ink)}
 a.ex-item:hover{border-color:var(--ink);text-decoration:none}
 .ex-item .qnum{color:var(--accent);font-size:.72rem;white-space:nowrap}
 @media (max-width:520px){a.ex-item{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 12px}.ex-item .qnum{grid-column:1/-1}}
@@ -991,7 +991,7 @@ const CHAP_BY = Object.fromEntries(CHAPS.map(c => [c.id, c]));
 
 /* ===== data-td.js ===== */
 // @ts-check
-/* TD2 « Induction électromagnétique » (CITISE 2, 2026-2027) : 11 exercices corrigés, plus td12 (exercice de flux coupé donné en cours).
+/* TD2 « Induction électromagnétique » (CITISE 2, 2026-2027) : 11 exercices corrigés, plus td12 (exercice de flux coupé donné en cours) et td13 à td16 (sujets de colle 1, 2, 3).
    Exercice : { id, n, title, theme, diff (1 à 3), enonce, notes?, parts:[{q, hints:[], steps:[]}], methodes, erreurs:[], an:[[grandeur, valeur, unité]], retenir }
    Les valeurs de an sont recalculées par tools/verif-calculs.mjs. */
 const TD = [
@@ -1429,6 +1429,253 @@ ${fig('coupe', 'La spire est dans le plan x = 0 (L selon j, h selon k), B est ve
     erreurs: [L`Conclure \(e = BLv_e\) pour la spire en ne regardant qu'un seul côté : le côté opposé apporte \(-BLv_e\).`, L`Se tromper de signe dans \(\vec i\wedge\vec k\) : c'est \(-\vec j\), pas \(+\vec j\).`, L`Orienter \(\d\vec S\) sans avoir choisi le sens positif de la spire : le signe du flux coupé dépend de l'orientation de \(\dl\).`, L`Confondre flux coupé (surface balayée pendant \(\d t\)) et flux à travers la spire (surface de la spire).`],
     an: [],
     retenir: L`Un segment de longueur \(L\) qui coupe des lignes de champ porte une f.é.m. \(BLv\) ; mais pour une spire fermée en translation dans un champ uniforme, les f.é.m. des côtés se compensent : \(\d\Phi_c = \d\Phi = 0\) et \(e = 0\). Les deux méthodes (circulation de \(\Em\) et Faraday) doivent toujours donner le même résultat.`
+  },
+
+  /* ===== Sujets de colle (photos fournies par Lucas, corrections rédigées ici) ===== */
+  {
+    id: 'td13', n: 13, colle: true, tag: 'Colle 1 · Ex1', eyebrow: 'Sujet de colle 1 (2024-2025) · exercice 1', sub: 'Sujet de colle 1',
+    title: 'Chute d’un cadre qui sort d’une zone de champ', theme: 'lorentz', diff: 2,
+    enonce: L`<p>Un cadre rectangulaire conducteur, dont le plan est vertical, est en partie immergé dans un champ magnétique \(\vB\) (perpendiculaire au plan du cadre, vers l'avant de la figure). La largeur du cadre est \(\ell\), sa résistance est \(R\) et sa masse \(m\). On laisse tomber le cadre : sa vitesse augmente progressivement jusqu'à atteindre une valeur constante \(v_\ell\).</p>
+<ol>
+<li>Représenter et exprimer les forces qui s'exercent sur le cadre.</li>
+<li>Dans quel sens circule le courant induit dans le cadre ?</li>
+<li>Quel est le courant dans le cadre lorsqu'il se déplace à la vitesse \(\vv\) ?</li>
+<li>Quel est le module de la vitesse limite \(v_\ell\) ?</li>
+</ol>
+${fig('chute', 'Le champ règne dans la zone grisée (au-dessus de l’axe y). x est la hauteur du cadre encore dans le champ : elle diminue quand le cadre tombe.')}`,
+    notes: L`<p>Lecture du schéma : le champ occupe la zone grisée, au-dessus de la droite \(x = 0\) ; le cadre y est plongé sur une hauteur \(x\), et en tombant il en <b>sort</b> (\(x\) diminue). Si l'on lisait au contraire un cadre qui <b>entre</b> dans le champ, le courant changerait de sens, mais la force de Laplace resterait opposée au mouvement : l'expression de \(i\) et celle de \(v_\ell\) ne changent pas.</p>`,
+    parts: [
+      {
+        q: L`Forces qui s'exercent sur le cadre.`,
+        hints: [L`Il y a le poids, et les forces de Laplace sur les parties du cadre parcourues par le courant <b>et</b> plongées dans le champ.`, L`Les deux côtés verticaux sont dans le champ sur la même hauteur \(x\), mais leurs courants sont opposés.`],
+        steps: [
+          L`<b>Poids</b> : \(\vec P = m\vec g\), vertical vers le bas.`,
+          L`<b>Forces de Laplace</b> \(\d\vec F = i\,\dl\wedge\vB\), seulement sur les portions dans le champ : le côté horizontal du haut (longueur \(\ell\)) et la partie haute (hauteur \(x\)) des deux côtés verticaux. Le côté du bas, hors du champ, ne subit rien.`,
+          L`Sur les deux côtés verticaux, les courants sont opposés et la longueur plongée est la même : les deux forces horizontales sont opposées et se compensent.`,
+          L`Il reste la force sur le côté du haut : \(F = i\,\ell\,B\), verticale. La loi de Lenz dit qu'elle s'oppose à la cause (la chute) : elle est <b>dirigée vers le haut</b>. On le vérifie à la question 2.`,
+          L`Bilan : \(m\vec g\) vers le bas et \(\vec F_L = i\ell B\,\vec u_x\) vers le haut (\(\vec u_x\) vertical ascendant).`
+        ]
+      },
+      {
+        q: L`Sens du courant induit.`,
+        hints: [L`Le flux à travers le cadre est \(\Phi = B\,\ell\,x\) : comment varie-t-il pendant la chute ?`, L`Le courant induit crée un champ qui s'oppose à la <b>variation</b> du flux.`],
+        steps: [
+          L`On oriente le cadre de sorte que sa normale soit dans le sens de \(\vB\) (vers l'avant) : sens positif trigonométrique sur la figure. Alors \(\Phi = B\,\ell\,x \gt 0\).`,
+          L`Le cadre tombe : \(x\) diminue, donc \(\Phi\) diminue.`,
+          L`Loi de Lenz : le courant induit crée dans le cadre un champ qui s'oppose à cette diminution, donc un champ <b>dans le même sens</b> que \(\vB\) (vers l'avant). Le courant tourne donc dans le sens <b>trigonométrique</b> (antihoraire) sur la figure.`,
+          L`Vérification avec Faraday : \(\dfrac{\d x}{\d t} = -v\) donc \(e = -\dfrac{\d\Phi}{\d t} = B\ell v \gt 0\) : le courant circule bien dans le sens positif choisi.`,
+          L`Vérification de la force : sur le côté du haut, le courant va vers la gauche (vers \(+\vec u_y\)), et \(\vec u_y\wedge\vB\) est dirigé vers le haut : la force freine bien la chute.`
+        ]
+      },
+      {
+        q: L`Courant à la vitesse \(v\).`,
+        hints: [L`\(i = e/R\), avec la f.é.m. trouvée par Faraday ou par le flux coupé du côté du haut.`],
+        steps: [
+          L`\(e = B\,\ell\,v\) (Faraday, question 2). On retrouve ce résultat avec le côté du haut, seul côté qui coupe des lignes de champ : \(|e| = B\ell v\).`,
+          L`L'auto-induction étant négligée : \[i = \frac{e}{R} = \frac{B\,\ell\,v}{R}.\]`,
+          L`La force de Laplace vaut alors \(F_L = i\ell B = \dfrac{B^2\ell^2v}{R}\) : elle est proportionnelle à la vitesse, comme un frottement fluide.`
+        ]
+      },
+      {
+        q: L`Vitesse limite.`,
+        hints: [L`À vitesse constante, la somme des forces est nulle (principe d'inertie).`, L`Écris le principe fondamental de la dynamique sur l'axe vertical, orienté vers le bas.`],
+        steps: [
+          L`PFD sur l'axe vertical orienté vers le bas : \(m\dfrac{\d v}{\d t} = mg - \dfrac{B^2\ell^2}{R}\,v\).`,
+          L`Vitesse constante : \(\dfrac{\d v}{\d t} = 0\), donc \(mg = \dfrac{B^2\ell^2v_\ell}{R}\) : \[v_\ell = \frac{m\,g\,R}{B^2\,\ell^2}.\]`,
+          L`En bonus : départ sans vitesse, \(v(t) = v_\ell\left(1 - \e^{-t/\tau}\right)\) avec \(\tau = \dfrac{mR}{B^2\ell^2}\) : c'est la montée « graduelle » de l'énoncé.`,
+          L`Bilan d'énergie à \(v_\ell\) : la puissance du poids \(mgv_\ell\) est entièrement dissipée par effet Joule, \(Ri^2 = \dfrac{B^2\ell^2v_\ell^2}{R} = mgv_\ell\).`,
+          L`Ce régime n'existe que tant qu'une partie du cadre reste dans le champ. Une fois sorti, il n'y a plus de flux, plus de courant, et le cadre tombe en chute libre.`
+        ]
+      }
+    ],
+    methodes: L`<ul><li>Flux à travers la partie immergée : \(\Phi = B\ell x\), puis Faraday \(e = -\d\Phi/\d t\).</li><li>Lenz pour le sens, vérifié par le signe de \(e\).</li><li>Forces de Laplace seulement sur les portions dans le champ ; les côtés verticaux se compensent.</li><li>PFD : la vitesse limite annule la somme des forces.</li></ul>`,
+    erreurs: [L`Compter une force de Laplace sur le côté du bas, alors qu'il est hors du champ.`, L`Prendre la surface totale du cadre pour le flux : seule la partie immergée \(\ell x\) compte.`, L`Dire que le champ induit est opposé à \(\vB\) : il s'oppose à la <b>variation</b> du flux. Ici le flux diminue, donc le champ induit est dans le sens de \(\vB\).`],
+    an: [],
+    retenir: L`Un cadre qui sort (ou entre dans) une zone de champ subit une force de Laplace \(B^2\ell^2v/R\) qui freine son mouvement. En chute, il atteint \(v_\ell = mgR/(B^2\ell^2)\), avec un temps caractéristique \(\tau = mR/(B^2\ell^2)\). Même mécanisme que ${xref('td3', 'TD2 · exercice 3')} et ${xref('b17')}.`
+  },
+  {
+    id: 'td14', n: 14, colle: true, tag: 'Colle 1 · Ex2', eyebrow: 'Sujet de colle 1 (2024-2025) · exercice 2', sub: 'Sujet de colle 1',
+    title: 'Inductance mutuelle entre un fil infini et une bobine carrée', theme: 'mutuelle', diff: 2,
+    enonce: L`<p>Une bobine de côté \(a\), constituée de \(N\) spires carrées, est placée à une distance \(d\) d'un fil infini parcouru par un courant \(I(t) = I_0\cos\omega t\). Le fil est dans le plan de la bobine et parallèle à deux de ses côtés.</p>
+<ol>
+<li>Calculer le flux magnétique \(\Phi\) créé par le fil dans le cadre.</li>
+<li>Déterminer la f.é.m. induite \(e\) et le courant induit \(i\).</li>
+<li>Déterminer le coefficient d'induction mutuelle \(M\) entre le fil et la bobine.</li>
+</ol>
+${fig('filBobine', 'Le fil est à la distance d du côté le plus proche. On découpe le cadre en bandes parallèles au fil, de largeur dr, à la distance r du fil.')}`,
+    notes: L`<p>L'énoncé ne donne pas la résistance de la bobine : on la note \(R\) pour exprimer \(i\), et on néglige l'auto-induction de la bobine (sinon il faudrait résoudre \(Ri + L\,\d i/\d t = e\)).</p>`,
+    parts: [
+      {
+        q: L`Flux créé par le fil à travers la bobine.`,
+        hints: [L`Le champ du fil infini (théorème d'Ampère) vaut \(B = \dfrac{\mo I}{2\pi r}\) : il n'est pas uniforme sur le cadre.`, L`\(B\) ne dépend que de \(r\) : découpe le cadre en bandes de largeur \(\d r\) et de longueur \(a\), parallèles au fil.`],
+        steps: [
+          L`Champ du fil (Ampère sur un cercle de rayon \(r\)) : \(\vB = \dfrac{\mo I}{2\pi r}\,\ut\). Dans le plan de la bobine, il est perpendiculaire au cadre ; avec le courant de la figure, il est <b>entrant</b> sous le fil.`,
+          L`On oriente la bobine avec sa normale \(\vn\) entrante (sens horaire sur la figure) : le flux est positif quand \(I \gt 0\).`,
+          L`Une bande à la distance \(r\), de largeur \(\d r\) et de longueur \(a\), a pour surface \(\d S = a\,\d r\). Pour une spire : \[\phi = \int_d^{d+a}\frac{\mo I}{2\pi r}\,a\,\d r = \frac{\mo I a}{2\pi}\ln\frac{d+a}{d}.\]`,
+          L`Les \(N\) spires sont traversées par le même flux : \[\Phi = N\phi = \frac{\mo N a\,I(t)}{2\pi}\ln\left(1 + \frac ad\right).\]`
+        ]
+      },
+      {
+        q: L`F.é.m. et courant induits.`,
+        hints: [L`Le circuit est fixe et le champ varie : loi de Faraday.`, L`\(\dfrac{\d}{\d t}\cos\omega t = -\omega\sin\omega t\).`],
+        steps: [
+          L`\[e = -\frac{\d\Phi}{\d t} = \frac{\mo N a\,I_0\,\omega}{2\pi}\ln\left(1 + \frac ad\right)\sin\omega t.\]`,
+          L`En négligeant l'auto-induction, avec \(R\) la résistance de la bobine : \[i(t) = \frac{e}{R} = \frac{\mo N a\,I_0\,\omega}{2\pi R}\ln\left(1 + \frac ad\right)\sin\omega t.\]`,
+          L`Le courant induit est en quadrature avec \(I\) (sinus contre cosinus), et son amplitude est proportionnelle à \(\omega\) : il n'y a rien en continu.`,
+          L`Lenz : quand \(I\) augmente, le flux entrant augmente et le courant induit circule dans le sens antihoraire pour créer un champ sortant. C'est cohérent avec le signe de \(e\).`
+        ]
+      },
+      {
+        q: L`Coefficient d'induction mutuelle.`,
+        hints: [L`Par définition, \(\Phi_{\text{fil}\to\text{bobine}} = M\,I\).`],
+        steps: [
+          L`\[M = \frac{\Phi}{I} = \frac{\mo N a}{2\pi}\ln\left(1 + \frac ad\right).\]`,
+          L`\(M\) ne dépend que de la géométrie (\(N\), \(a\), \(d\)), pas du courant. On peut alors écrire directement \(e = -M\,\dfrac{\d I}{\d t}\).`,
+          L`Son signe dépend de l'orientation de la bobine : \(M \gt 0\) avec la normale entrante choisie ici. D'après le théorème de Neumann, c'est le même \(M\) qui donne le flux de la bobine à travers le circuit du fil (fermé à l'infini).`,
+          L`Un seul facteur \(N\) : il vient de la bobine qui reçoit le flux. Le fil ne compte qu'un « tour ».`
+        ]
+      }
+    ],
+    methodes: L`<ul><li>Champ non uniforme : découper en bandes où \(B\) est constant (\(\d S = a\,\d r\)), puis intégrer.</li><li>\(N\) spires : \(\Phi = N\phi\).</li><li>Faraday pour \(e\), puis \(M = \Phi/I\).</li></ul>`,
+    erreurs: [L`Écrire \(\Phi = B\,a^2\) avec un \(B\) « moyen » : le champ varie en \(1/r\), il faut intégrer.`, L`Intégrer de \(0\) à \(a\) au lieu de \(d\) à \(d+a\).`, L`Oublier le facteur \(N\).`, L`Faire dépendre \(M\) du temps ou de \(I_0\) : \(M\) est purement géométrique.`],
+    an: [],
+    retenir: L`Fil infini et cadre coplanaire : \(M = \dfrac{\mo N a}{2\pi}\ln\dfrac{d+a}{d}\). Avec un courant alternatif \(I_0\cos\omega t\), \(e = M I_0\omega\sin\omega t\). Voir aussi ${xref('b07')}.`
+  },
+  {
+    id: 'td15', n: 15, colle: true, tag: 'Colle 2', eyebrow: 'Sujet de colle 2 (2026-2027)', sub: 'Sujet de colle 2',
+    title: 'Anneau dans un champ magnétique qui décroît', theme: 'neumann', diff: 2,
+    enonce: L`<p>Un champ magnétique de valeur \(0{,}5\ \text{T}\) règne à l'intérieur du cercle en pointillé. Il est dirigé vers l'arrière de la figure et décroît à la vitesse de \(0{,}1\ \text{T·s}^{-1}\). À l'intérieur de ce cercle, un anneau conducteur de rayon \(0{,}1\ \text{m}\) est centré dans le cercle.</p>
+<ol>
+<li>Dans quel sens circule le courant induit dans l'anneau (cercle en trait plein) ?</li>
+<li>Quelles sont la norme et la direction du champ électromoteur en tout point de l'anneau ? Quelle loi doit-on utiliser : Lenz ou Neumann ? Argumenter.</li>
+<li>Quelle est la f.é.m. dans cet anneau ?</li>
+<li>Quel est le courant dans l'anneau si sa résistance est de \(2\ \Omega\) ?</li>
+<li>Quelle est la différence de potentiel entre deux points quelconques de l'anneau ?</li>
+<li>Si l'anneau est coupé en un point et ses extrémités légèrement séparées, quelle sera la différence de potentiel entre ces extrémités ?</li>
+</ol>
+<p>On donne le rotationnel en coordonnées cylindriques : \(\rot\vA = \left(\frac1\rho\frac{\partial A_z}{\partial\theta} - \frac{\partial A_\theta}{\partial z}\right)\vec u_\rho + \left(\frac{\partial A_\rho}{\partial z} - \frac{\partial A_z}{\partial\rho}\right)\ut + \frac1\rho\left[\frac{\partial}{\partial\rho}(\rho A_\theta) - \frac{\partial A_\rho}{\partial\theta}\right]\uz\).</p>
+${fig('anneau', 'Champ entrant (⊗) dans tout le cercle en pointillé, anneau de rayon 0,1 m au centre. Le champ électromoteur et le courant tournent dans le sens horaire.')}`,
+    notes: L`<p>Dans le cours, les deux cas d'induction s'appellent <b>Neumann</b> (circuit fixe, champ variable) et <b>Lorentz</b> (circuit mobile, champ permanent). Le « Lenz » de la question 2 est probablement « Lorentz ». La loi de Lenz, elle, ne donne que le sens du courant (question 1). La valeur \(0{,}5\ \text{T}\) ne sert à rien : seule la vitesse de variation de \(B\) compte.</p>`,
+    parts: [
+      {
+        q: L`Sens du courant induit.`,
+        hints: [L`Le flux à travers l'anneau est dirigé vers l'arrière ; augmente-t-il ou diminue-t-il ?`, L`Le courant induit doit compenser la diminution : quel champ doit-il créer au centre de l'anneau ?`],
+        steps: [
+          L`Le flux de \(\vB\) (vers l'arrière) à travers l'anneau <b>diminue</b>, puisque \(B\) décroît.`,
+          L`Loi de Lenz : le courant induit crée un champ qui s'oppose à cette diminution, donc un champ <b>vers l'arrière</b>, dans le même sens que \(\vB\).`,
+          L`Règle de la main droite (pouce vers l'arrière de la feuille) : le courant tourne dans le <b>sens horaire</b> sur la figure.`
+        ]
+      },
+      {
+        q: L`Champ électromoteur : loi à utiliser, direction, norme.`,
+        hints: [L`L'anneau est immobile et c'est \(\vB\) qui varie : quel cas d'induction ?`, L`Neumann : \(\Em = -\partial\vA/\partial t\). Pour un champ uniforme \(B\,\uz\), le potentiel vecteur \(\vA = \frac{B\rho}{2}\ut\) convient : vérifie-le avec le rotationnel donné.`, L`Autre voie : symétrie de révolution, puis circulation de \(\Em\) sur l'anneau égale à \(-\d\Phi/\d t\).`],
+        steps: [
+          L`<b>Loi</b> : l'anneau est fixe et le champ dépend du temps. C'est le cas de <b>Neumann</b> : \(\Em = -\dfrac{\partial\vA}{\partial t}\) (équivalent à Maxwell-Faraday \(\rot\vE = -\partial\vB/\partial t\)). Le cas de Lorentz (\(\Em = \ve\wedge\vB\)) ne s'applique pas, car rien ne bouge.`,
+          L`<b>Repère</b> : axe \(Oz\) au centre, \(\uz\) vers l'arrière de la figure, de sorte que \(\vB = B(t)\,\uz\) avec \(B \gt 0\) et \(\dfrac{\d B}{\d t} = -0{,}1\ \text{T·s}^{-1}\). Avec ce choix, \(\ut\) tourne dans le sens horaire sur la figure.`,
+          L`<b>Potentiel vecteur</b> : \(\vA = \dfrac{B\rho}{2}\,\ut\) convient, car avec le rotationnel donné \((\rot\vA)_z = \dfrac1\rho\dfrac{\partial}{\partial\rho}\left(\rho\cdot\dfrac{B\rho}{2}\right) = \dfrac1\rho\cdot B\rho = B\), et les autres composantes sont nulles.`,
+          L`<b>Champ électromoteur</b> : \[\Em = -\frac{\partial\vA}{\partial t} = -\frac\rho2\frac{\d B}{\d t}\,\ut = \frac{\rho}{2}\times0{,}1\ \ut.\]`,
+          L`Sur l'anneau (\(\rho = 0{,}1\ \text{m}\)) : \(E_m = \dfrac{0{,}1\times0{,}1}{2} = 5\times10^{-3}\ \text{V·m}^{-1}\). Il est <b>orthoradial</b> (tangent à l'anneau), dirigé selon \(+\ut\), donc dans le <b>sens horaire</b>, et sa norme est la même en tout point.`,
+          L`Vérification par symétrie : la distribution est invariante par rotation autour de \(Oz\) et les plans contenant \(Oz\) sont des plans d'antisymétrie pour \(\vB\), donc \(\Em\) leur est perpendiculaire, d'où l'orthoradialité. Circulation : \(E_m\cdot2\pi\rho = \pi\rho^2\left|\dfrac{\d B}{\d t}\right|\), donc \(E_m = \dfrac\rho2\left|\dfrac{\d B}{\d t}\right|\). Même résultat.`
+        ]
+      },
+      {
+        q: L`F.é.m. dans l'anneau.`,
+        hints: [L`Circulation de \(\Em\) le long de l'anneau, ou Faraday.`],
+        steps: [
+          L`On oriente l'anneau dans le sens horaire (selon \(+\ut\)), donc avec la normale \(\uz\) vers l'arrière : \(\Phi = B\,\pi\rho^2 \gt 0\).`,
+          L`\[e = -\frac{\d\Phi}{\d t} = -\pi\rho^2\frac{\d B}{\d t} = \pi\times0{,}1^2\times0{,}1 \approx 3{,}14\times10^{-3}\ \text{V}.\]`,
+          L`Même résultat par la circulation : \(e = \oint\Em\cdot\dl = E_m\cdot2\pi\rho = 5\times10^{-3}\times2\pi\times0{,}1 \approx 3{,}14\ \text{mV}\). Le signe positif confirme que le courant circule dans le sens horaire.`
+        ]
+      },
+      {
+        q: L`Courant pour \(R = 2\ \Omega\).`,
+        hints: [L`Auto-induction négligeable : \(i = e/R\).`],
+        steps: [
+          L`\[i = \frac eR = \frac{3{,}14\times10^{-3}}{2} \approx 1{,}57\times10^{-3}\ \text{A} = 1{,}57\ \text{mA},\]`,
+          L`dans le sens horaire. Il est constant tant que \(B\) décroît à vitesse constante.`
+        ]
+      },
+      {
+        q: L`Différence de potentiel entre deux points de l'anneau.`,
+        hints: [L`Loi d'Ohm généralisée sur un arc de \(a\) vers \(b\) : \(V_a - V_b = R_{ab}\,i - e_{ab}\).`, L`La résistance de l'arc et sa f.é.m. sont toutes deux proportionnelles à sa longueur.`],
+        steps: [
+          L`Pour un arc de longueur \(s\) parcouru de \(a\) vers \(b\) dans le sens horaire : \(R_{ab} = R\,\dfrac{s}{2\pi\rho}\) (anneau homogène) et \(e_{ab} = \int_a^b\Em\cdot\dl = e\,\dfrac{s}{2\pi\rho}\) (\(E_m\) uniforme sur l'anneau).`,
+          L`\[V_a - V_b = R_{ab}\,i - e_{ab} = \frac{s}{2\pi\rho}\,(Ri - e) = 0 \quad\text{car } Ri = e.\]`,
+          L`Tous les points de l'anneau sont au <b>même potentiel</b> : le courant est entièrement entraîné par le champ électromoteur, réparti uniformément, et il n'y a aucun champ électrostatique le long de l'anneau.`
+        ]
+      },
+      {
+        q: L`Anneau coupé : tension entre les extrémités.`,
+        hints: [L`Circuit ouvert : \(i = 0\), donc \(V_M - V_N = -e_{MN}\).`],
+        steps: [
+          L`L'anneau coupé ne laisse plus passer de courant : \(i = 0\). Appelons \(P\) et \(Q\) les extrémités, de sorte qu'on aille de \(P\) à \(Q\) en faisant le tour dans le sens horaire.`,
+          L`Ohm généralisée : \(V_P - V_Q = 0 - e_{PQ} = -e\). Donc \[V_Q - V_P = e \approx 3{,}14\ \text{mV}.\]`,
+          L`Interprétation : le champ électromoteur pousse les charges positives dans le sens horaire. Elles s'accumulent sur l'extrémité \(Q\), qui devient la borne \(+\). La tension mesurée est toute la f.é.m.`
+        ]
+      }
+    ],
+    methodes: L`<ul><li>Circuit fixe et champ variable : cas de Neumann, \(\Em = -\partial\vA/\partial t\).</li><li>Champ uniforme dans un cylindre : \(\vA = \frac{B\rho}{2}\ut\), vérifiable avec le rotationnel.</li><li>Lenz pour le sens, Faraday ou la circulation de \(\Em\) pour la valeur.</li><li>Ohm généralisée \(V_M - V_N = Ri - e_{MN}\) sur une portion, avec \(i = 0\) si le circuit est ouvert.</li></ul>`,
+    erreurs: [L`Utiliser \(\Em = \ve\wedge\vB\) : rien ne bouge, ce n'est pas le cas de Lorentz.`, L`Conclure que le champ induit est opposé à \(\vB\) : le flux diminue, donc le champ induit est dans le même sens que \(\vB\).`, L`Utiliser \(0{,}5\ \text{T}\) dans le calcul : seule la dérivée \(\d B/\d t\) compte.`, L`Croire que deux points de l'anneau fermé ont une tension non nulle : la chute ohmique compense exactement la f.é.m. sur chaque arc.`],
+    an: [['champ électromoteur sur l’anneau', 0.005, 'V/m'], ['f.é.m. e', 0.00314, 'V'], ['courant i', 0.00157, 'A'], ['tension entre les extrémités (anneau coupé)', 0.00314, 'V']],
+    retenir: L`Champ uniforme qui varie dans un cylindre : \(E_m = \dfrac\rho2\left|\dfrac{\d B}{\d t}\right|\), orthoradial. Anneau fermé : \(i = e/R\), et tous ses points sont au même potentiel. Anneau ouvert : la tension entre les bornes vaut toute la f.é.m. Voir aussi ${xref('td4', 'TD2 · exercice 4')}.`
+  },
+  {
+    id: 'td16', n: 16, colle: true, tag: 'Colle 3', eyebrow: 'Sujet de colle 3 (2026-2027)', sub: 'Sujet de colle 3',
+    title: 'Courant induit dans un circuit carré à géométrie variable', theme: 'lorentz', diff: 2,
+    enonce: L`<p>Un circuit électrique est fait de 4 tiges en contact les unes avec les autres. Les 4 portions rectilignes du circuit ont les vitesses \(\vv_{AB} = +v_0\,\uy\), \(\vv_{BC} = -v_0\,\ux\), \(\vv_{CD} = -v_0\,\uy\), \(\vv_{DA} = +v_0\,\ux\), où \(v_0\) est une constante. Le système est entièrement plongé dans un champ magnétique uniforme et permanent \(\vB = B\,\uz\). À l'instant initial, \(AB = BC = CD = DA = \ell_0\). On néglige l'auto-induction.</p>
+<ol>
+<li>Expliquer (sans calcul) le sens du courant induit dans le circuit. Par convention, le sens positif est celui indiqué sur le schéma. Comment agit la force de Laplace résultante ?</li>
+</ol>
+<p class="muted small">Les questions suivantes ne sont pas sur la photo : la correction ajoute les calculs qui suivent naturellement (questions 2 à 4, marquées « ajoutée »), avec \(R\) la résistance du circuit.</p>
+${fig('carre', 'Les quatre tiges s’écartent deux à deux : le carré ABCD grandit. Sens positif : de A vers B sur la tige du haut. B est sortant (selon uz).')}`,
+    notes: L`<p>Sur le schéma, le sens positif est la flèche « + » sur \(AB\), dirigée de \(A\) vers \(B\). Le parcours \(A\to B\to C\to D\) est donc le sens trigonométrique, et la normale associée est \(\vn = +\uz\), dans le sens de \(\vB\). Seule la question 1 figure sur la photo ; les questions 2 à 4 sont ajoutées ici pour aller au bout du calcul.</p>`,
+    parts: [
+      {
+        q: L`Sens du courant induit (sans calcul) et action de la force de Laplace.`,
+        hints: [L`Chaque tige s'éloigne du centre : que devient l'aire du carré, et donc le flux de \(\vB\) ?`, L`Le courant induit crée un champ qui s'oppose à l'<b>augmentation</b> du flux.`, L`Lenz, forme « forces » : les forces de Laplace s'opposent à la cause, c'est-à-dire au mouvement des tiges.`],
+        steps: [
+          L`Les tiges \(AB\) et \(CD\) s'écartent l'une de l'autre, ainsi que \(BC\) et \(DA\) : le carré grandit, donc son aire augmente. \(\vB\) étant uniforme et permanent, le flux \(\Phi = B\times\text{aire}\) <b>augmente</b> (la normale \(\vn = +\uz\) est dans le sens de \(\vB\)).`,
+          L`Loi de Lenz : le courant induit crée à l'intérieur du carré un champ <b>opposé à \(\vB\)</b> (selon \(-\uz\)), pour s'opposer à cette augmentation.`,
+          L`Main droite avec le pouce selon \(-\uz\) : le courant tourne dans le <b>sens horaire</b> sur la figure, c'est-à-dire de \(A\) vers \(D\) sur la tige de droite, \(D\to C\to B\to A\). C'est le sens <b>opposé</b> au sens positif : \(i \lt 0\).`,
+          L`<b>Force de Laplace</b> (Lenz, forme mécanique) : elle s'oppose à la cause, qui est l'agrandissement du circuit. Chaque tige subit une force dirigée <b>vers l'intérieur</b> du carré, opposée à sa vitesse : elle freine son mouvement et tend à refermer le circuit.`,
+          L`Sur l'ensemble du circuit, les quatre forces sont égales deux à deux et opposées : leur somme vectorielle est nulle, mais chacune freine sa tige. Pour garder la vitesse \(v_0\) constante, un opérateur doit tirer sur chaque tige, et c'est ce travail qui est dissipé par effet Joule.`
+        ]
+      },
+      {
+        q: L`(Question ajoutée) Côté \(\ell(t)\), flux et f.é.m.`,
+        hints: [L`Deux tiges opposées s'écartent chacune à \(v_0\) : à quelle vitesse leur distance augmente-t-elle ?`, L`\(\Phi = B\,\ell(t)^2\), puis Faraday.`],
+        steps: [
+          L`\(AB\) monte à \(v_0\) et \(CD\) descend à \(v_0\) : leur distance augmente de \(2v_0\) par seconde. De même pour \(BC\) et \(DA\). Donc \[\ell(t) = \ell_0 + 2v_0t.\]`,
+          L`Flux (normale \(+\uz\)) : \(\Phi(t) = B\,\ell(t)^2\).`,
+          L`\[e = -\frac{\d\Phi}{\d t} = -2B\,\ell\,\frac{\d\ell}{\d t} = -4B\,v_0\,\ell(t) = -4Bv_0(\ell_0 + 2v_0t).\]`,
+          L`\(e \lt 0\) : on retrouve le sens horaire de la question 1.`,
+          L`Vérification par le champ électromoteur (Lorentz) : sur \(AB\), \(\Em = \vv_{AB}\wedge\vB = v_0B\,(\uy\wedge\uz) = v_0B\,\ux\), et \(AB\) est parcourue selon \(-\ux\) dans le sens positif : \(\int_A^B\Em\cdot\dl = -v_0B\ell\). Les quatre tiges donnent chacune \(-v_0B\ell\), donc \(e = -4Bv_0\ell\). Les deux méthodes concordent.`
+        ]
+      },
+      {
+        q: L`(Question ajoutée) Courant et forces de Laplace sur chaque tige.`,
+        hints: [L`\(i = e/R\), auto-induction négligée.`, L`Sur \(AB\), \(\dl\) est selon \(-\ux\) dans le sens positif : \(\vec F_{AB} = i\,\ell\,(-\ux)\wedge B\uz\).`],
+        steps: [
+          L`\[i = \frac eR = -\frac{4Bv_0\,\ell(t)}{R}.\]`,
+          L`Force sur \(AB\) : \(\vec F_{AB} = i\,\ell\,(-\ux)\wedge B\,\uz = i\,\ell B\,\uy\). Comme \(i \lt 0\), elle est selon \(-\uy\), vers le bas : opposée à \(\vv_{AB}\), vers l'intérieur du carré.`,
+          L`Par symétrie, chaque tige subit une force de norme \[F = |i|\,\ell\,B = \frac{4B^2v_0\,\ell(t)^2}{R},\] dirigée vers le centre du carré. Elle augmente au fil du temps, parce que \(\ell\) augmente.`,
+          L`Remarque : si la résistance vient des tiges elles-mêmes (\(\lambda\) par unité de longueur, \(R = 4\lambda\ell\)), alors \(i = -Bv_0/\lambda\) est <b>constant</b>, et \(F = B^2v_0\ell/\lambda\) croît comme \(\ell\).`
+        ]
+      },
+      {
+        q: L`(Question ajoutée) Bilan de puissance.`,
+        hints: [L`Puissance fournie par l'opérateur sur les 4 tiges contre puissance Joule.`],
+        steps: [
+          L`Pour maintenir \(v_0\), l'opérateur exerce sur chaque tige une force \(F\) dans le sens de sa vitesse. Puissance totale : \(P_{op} = 4Fv_0 = \dfrac{16B^2v_0^2\ell^2}{R}\).`,
+          L`Puissance Joule : \(Ri^2 = R\left(\dfrac{4Bv_0\ell}{R}\right)^2 = \dfrac{16B^2v_0^2\ell^2}{R}\). On a donc \(P_{op} = Ri^2\).`,
+          L`C'est la relation du cours \(P_{\text{Laplace}} + e\,i = 0\) : les forces de Laplace prennent au mouvement exactement la puissance que la f.é.m. fournit au circuit.`
+        ]
+      }
+    ],
+    methodes: L`<ul><li>Sens du courant sans calcul : variation de l'aire, donc du flux, puis Lenz.</li><li>Forme mécanique de Lenz : la force de Laplace s'oppose au mouvement qui crée l'induction.</li><li>\(e\) par Faraday (\(\Phi = B\ell^2\)) ou par la somme des \(\int(\vv\wedge\vB)\cdot\dl\) sur les tiges mobiles.</li></ul>`,
+    erreurs: [L`Écrire \(\ell(t) = \ell_0 + v_0t\) : deux tiges opposées s'écartent à \(2v_0\).`, L`Oublier que le sens positif imposé est trigonométrique : le courant réel (horaire) est alors \(i \lt 0\).`, L`Dire que la résultante des forces sur le circuit freine « le circuit » : elle est nulle au total, c'est chaque tige qui est freinée.`],
+    an: [],
+    retenir: L`Circuit qui s'agrandit dans un champ uniforme : le flux augmente, le courant induit crée un champ opposé à \(\vB\), et les forces de Laplace tirent chaque tige vers l'intérieur. Ici \(e = -4Bv_0\ell(t)\) avec \(\ell = \ell_0 + 2v_0t\) : c'est quatre fois le rail de Laplace (${xref('b11')}).`
   }
 ];
 
@@ -2517,6 +2764,62 @@ const SCHEMAS = {
     b += S.t(205, 206, 'pointillé : position à t + dt', 'small');
     return S.svg(445, 215, b, 'Spire en translation dans un champ uniforme : surfaces balayées');
   },
+  chute() {
+    // colle 1 ex. 1 : zone de champ au-dessus de la droite x = 0 (axe y), cadre qui en sort en tombant
+    let b = '<rect x="30" y="20" width="260" height="80" class="zone"/>';
+    for (const [x, y] of [[50, 40], [50, 80], [270, 40], [270, 80], [130, 32], [210, 32]]) b += S.dot(x, y);
+    b += S.t(36, 16, 'zone de champ B (sortant)', 'cB small');
+    b += '<rect x="90" y="60" width="140" height="100" class="k" stroke-width="2" fill="none"/>';
+    // sens réel du courant (antihoraire) : vers la gauche sur le côté du haut
+    b += S.arrow(185, 60, 135, 60, 'I', 2) + S.t(150, 54, 'i', 'it cI');
+    b += S.arrow(160, 64, 160, 30, 'F', 2) + S.t(166, 40, 'F_L', 'cF');
+    b += S.arrow(160, 120, 160, 150, 'F', 2) + S.t(166, 146, 'mg', 'cF');
+    b += S.arrow(250, 140, 250, 185, 'k', 1.8) + S.t(256, 182, 'v', 'it');
+    b += '<line x1="90" y1="166" x2="230" y2="166" class="k" stroke-width="1"/>' + S.t(160, 182, 'ℓ', 'it', 'middle');
+    b += '<line x1="80" y1="60" x2="80" y2="100" class="k" stroke-width="1"/>' + S.t(66, 85, 'x', 'it');
+    // axes : x vers le haut depuis la limite du champ, y vers la gauche le long de la limite
+    b += S.arrow(310, 100, 310, 20, 'k', 1.2) + S.t(316, 26, 'x', 'it') + S.arrow(310, 100, 260, 100, 'k', 1.2) + S.t(258, 114, 'y', 'it');
+    return S.svg(330, 195, b, 'Colle 1 : cadre qui sort d’une zone de champ en tombant');
+  },
+  filBobine() {
+    // colle 1 ex. 2 : fil infini au-dessus d'une bobine carrée coplanaire
+    let b = '<line x1="20" y1="30" x2="310" y2="30" class="I" stroke-width="2"/>' + S.arrow(200, 30, 250, 30, 'I', 2) + S.t(222, 22, 'I(t)', 'it cI');
+    b += '<rect x="120" y="70" width="90" height="90" class="k" stroke-width="2" fill="none"/><rect x="124" y="74" width="82" height="82" class="k" stroke-width="1" fill="none"/>';
+    b += '<rect x="120" y="108" width="90" height="10" class="zone"/>' + S.t(216, 117, 'dr à la distance r', 'small');
+    b += S.arrow(100, 34, 100, 66, 'k', 1) + S.arrow(100, 66, 100, 34, 'k', 1) + S.t(88, 54, 'd', 'it');
+    b += '<line x1="120" y1="172" x2="210" y2="172" class="k" stroke-width="1"/>' + S.t(165, 188, 'a', 'it', 'middle');
+    b += S.cross(150, 138) + S.t(162, 143, 'B', 'it cB') + S.t(216, 150, 'N spires', 'small');
+    return S.svg(330, 195, b, 'Colle 1 : fil infini et bobine carrée');
+  },
+  anneau() {
+    // colle 2 : champ entrant dans le cercle en pointillé, anneau de rayon 0,1 m
+    const cx = 160, cy = 110;
+    let b = '<circle cx="' + cx + '" cy="' + cy + '" r="95" class="k" stroke-width="1.2" stroke-dasharray="6 5" fill="none"/>';
+    for (const [x, y] of [[-70, -40], [70, -40], [-75, 25], [75, 25], [-30, -78], [30, -78], [-30, 78], [30, 78], [0, 20]]) b += S.cross(cx + x, cy + y);
+    b += '<circle cx="' + cx + '" cy="' + cy + '" r="50" class="k" stroke-width="2.5" fill="none"/>';
+    b += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + 35) + '" y2="' + (cy - 35) + '" class="k"/>' + S.t(cx + 4, cy - 8, '0,1 m', 'small');
+    // champ électromoteur tangent, sens horaire (en haut vers la droite, en bas vers la gauche)
+    b += S.arrow(cx - 22, cy - 55, cx + 22, cy - 55, 'E', 2) + S.arrow(cx + 22, cy + 55, cx - 22, cy + 55, 'E', 2) + S.t(cx + 26, cy - 58, 'E_m', 'cE');
+    b += S.arrow(cx + 55, cy - 18, cx + 55, cy + 18, 'I', 2) + S.t(cx + 60, cy + 4, 'i', 'it cI');
+    b += S.t(cx - 42, cy - 40, 'a', 'it') + S.t(cx + 36, cy + 46, 'b', 'it');
+    b += S.t(290, 30, 'B entrant,', 'cB small') + S.t(290, 46, 'décroît', 'cB small');
+    return S.svg(360, 220, b, 'Colle 2 : anneau dans un champ qui décroît');
+  },
+  carre() {
+    // colle 3 : quatre tiges ; carré B (haut gauche), A (haut droite), C (bas gauche), D (bas droite)
+    let b = '<line x1="110" y1="15" x2="110" y2="215" class="k" stroke-width="2.5"/><line x1="230" y1="15" x2="230" y2="215" class="k" stroke-width="2.5"/>';
+    b += '<line x1="55" y1="60" x2="290" y2="60" class="k" stroke-width="2.5"/><line x1="55" y1="170" x2="290" y2="170" class="k" stroke-width="2.5"/>';
+    b += S.t(96, 52, 'B') + S.t(236, 52, 'A') + S.t(96, 186, 'C') + S.t(236, 186, 'D');
+    b += S.arrow(170, 60, 170, 25, 'k', 1.6) + S.t(176, 30, 'v_AB', 'it');
+    b += S.arrow(170, 170, 170, 205, 'k', 1.6) + S.t(176, 205, 'v_CD', 'it');
+    b += S.arrow(110, 100, 65, 100, 'k', 1.6) + S.t(40, 92, 'v_BC', 'it');
+    b += S.arrow(230, 100, 275, 100, 'k', 1.6) + S.t(268, 92, 'v_DA', 'it');
+    b += S.arrow(205, 70, 140, 70, 'F', 1.8) + S.t(166, 84, '+', 'cF');
+    b += S.dot(155, 112) + S.t(167, 116, 'B', 'it cB') + S.t(118, 158, 'ℓ(t)', 'it');
+    b += S.loopArrow(203, 122, 15, true, 'Is') + S.t(170, 158, 'i réel (i < 0)', 'cI small');
+    b += S.arrow(320, 140, 360, 140, 'k', 1.2) + S.t(364, 144, 'x', 'it') + S.arrow(320, 140, 320, 100, 'k', 1.2) + S.t(326, 104, 'y', 'it') + S.dot(320, 140, 'k') + S.t(298, 136, 'z', 'it');
+    return S.svg(380, 225, b, 'Colle 3 : circuit carré à géométrie variable');
+  },
   td5() {
     let b = '<ellipse cx="150" cy="100" rx="110" ry="36" class="k" stroke-width="1.6"/>';
     b += '<line x1="150" y1="100" x2="258" y2="104" class="E" stroke-width="2"/>' + S.t(140, 118, 'O') + S.t(262, 112, 'P');
@@ -2818,7 +3121,7 @@ function exoLabel(x) { return x.kind === 'td' ? (x.tag || 'TD2 · Ex. ' + x.n) :
 
 /** Ligne de liste d'exercice. */
 function exoItem(x) {
-  return '<a class="ex-item" href="' + exoHref(x) + '"><span class="qnum">' + exoLabel(x) + '</span><div><h4>' + x.title + '</h4><p>' + (THEMES[x.theme] || '') + ' · ' + (x.kind === 'td' ? (x.tag ? 'Fait en cours · probable au DS' : 'TD2') : TYPES[x.type]) + '</p></div><span class="row" style="gap:8px">' + diffDots(x.diff) + stDot(x.id) + '</span></a>';
+  return '<a class="ex-item" href="' + exoHref(x) + '"><span class="qnum">' + exoLabel(x) + '</span><div><h4>' + x.title + '</h4><p>' + (THEMES[x.theme] || '') + ' · ' + (x.kind === 'td' ? (x.sub || (x.tag ? 'Fait en cours · probable au DS' : 'TD2')) : TYPES[x.type]) + '</p></div><span class="row" style="gap:8px">' + diffDots(x.diff) + stDot(x.id) + '</span></a>';
 }
 
 /** Page complète d'un exercice (TD ou banque). */
@@ -2958,9 +3261,11 @@ const BANQUE_LIST = ALL_EXOS.filter(x => x.kind === 'banque');
 Views.td = (app, parts) => {
   if (parts[0]) { const x = TD_LIST.find(t => String(t.n) === parts[0]); return x ? renderExo(app, x, TD_LIST) : Views.introuvable(app); }
   const nOk = TD_LIST.filter(x => exoStatus(x.id) === 'ok').length;
-  app.innerHTML = pageHead('TD2 · Induction électromagnétique', 'TD2 corrigé', 'Les 11 exercices du TD et l’exercice de flux coupé fait en cours : énoncés reformulés, indices progressifs et corrections détaillées. Les remarques signalent les points ambigus des énoncés. ' + nOk + ' / ' + TD_LIST.length + ' maîtrisés.') +
+  const tdOnly = TD_LIST.filter(x => !x.colle), colles = TD_LIST.filter(x => x.colle);
+  app.innerHTML = pageHead('TD2 · Induction électromagnétique', 'TD2 corrigé', 'Les 11 exercices du TD, l’exercice de flux coupé fait en cours et ' + colles.length + ' exercices tirés des sujets de colle : énoncés reformulés, indices progressifs et corrections détaillées. Les remarques signalent les points ambigus des énoncés. ' + nOk + ' / ' + TD_LIST.length + ' maîtrisés.') +
     box('savoir', L`<p><b>Très probable au DS</b> : l'exercice de la spire en translation (flux coupé et loi de Faraday), donné en cours. <a href="#td/12">Voir sa correction</a>.</p>`) +
-    '<div class="ex-list">' + TD_LIST.map(exoItem).join('') + '</div>' +
+    '<div class="ex-list">' + tdOnly.map(exoItem).join('') + '</div>' +
+    (colles.length ? '<h2 style="margin-top:32px">Sujets de colle corrigés</h2><p class="muted small">Énoncés des colles 1, 2 et 3 de magnétostatique et induction, corrigés pas à pas.</p><div class="ex-list">' + colles.map(exoItem).join('') + '</div>' : '') +
     box('methode', L`<p>Méthode de travail conseillée : relire l'énoncé, chercher 5 minutes, puis ouvrir un indice à la fois. Ouvrir la correction seulement ensuite, et marquer l'exercice « à revoir » si un indice a été nécessaire.</p>`);
 };
 
@@ -2970,9 +3275,9 @@ Views.exos = (app, parts, q) => {
   const pool = (src === 'td' ? TD_LIST : src === 'banque' ? BANQUE_LIST : ALL_EXOS);
   const list = pool.filter(x => (!th || x.theme === th) && (!ty || x.type === ty) && (!df || String(x.diff) === df) &&
     (!stt || (stt === 'new' ? !exoStatus(x.id) : exoStatus(x.id) === stt)));
-  let h = pageHead('Entraînement', 'Exercices', BANQUE.length + ' exercices d’entraînement construits sur les mécanismes du TD, plus les 11 exercices du TD2 et l’exercice de cours sur le flux coupé. Filtre par thème, type, difficulté ou statut.');
+  let h = pageHead('Entraînement', 'Exercices', BANQUE.length + ' exercices d’entraînement construits sur les mécanismes du TD, plus les 11 exercices du TD2, l’exercice de cours sur le flux coupé et les sujets de colle corrigés. Filtre par thème, type, difficulté ou statut.');
   h += filterBar([
-    { key: 'src', label: 'Source', opts: [['td', 'TD2'], ['banque', 'Banque']] },
+    { key: 'src', label: 'Source', opts: [['td', 'TD2 et colles'], ['banque', 'Banque']] },
     { key: 'theme', label: 'Thème', opts: THEME_OPTS },
     { key: 'type', label: 'Type', opts: Object.entries(TYPES) },
     { key: 'diff', label: 'Difficulté', opts: [['1', '●'], ['2', '●●'], ['3', '●●●']] },
